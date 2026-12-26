@@ -1,0 +1,129 @@
+ANGELUS SWITCHSOUND 1.1.1 — NOTIFICATIONS VISUELLES
+==================================================
+
+UTILISATION (Windows 10 / 11, .NET Framework 4.8)
+1. Décompresser tout le dossier dans un emplacement où vous pouvez écrire, par
+   exemple Documents\Angelus SwitchSound. Ne pas lancer depuis le ZIP.
+2. Double-cliquer sur Lancer_SwitchSound.cmd. Ce fichier compile le programme C#
+   en local avec le compilateur .NET Framework déjà présent sur la plupart des
+   PC Windows puis lance AngelusSwitchSound.exe.
+3. Une fois compilé, lancer directement AngelusSwitchSound.exe.
+4. Si l'icône n'est pas à côté de l'horloge, cliquer sur la flèche ^ de la zone
+   de notification. Vous pouvez faire glisser l'icône vers la barre des tâches.
+5. Clic gauche ou droit sur l'icône : choisir un profil audio.
+
+Les trois profils initiaux sont :
+- Haut-parleurs : Haut-parleurs (High Definition Audio Device) + Q9-1.
+  La sortie Digital Audio (S/PDIF) n'est pas sélectionnée.
+- Casque OW810 : sortie + micro OW810 (y compris le préfixe 3-).
+- NVIDIA Broadcast : sortie + micro NVIDIA Broadcast.
+
+La coche indique le profil correspondant aux appareils Windows multimédia.
+L'icône est actualisée environ toutes les trois secondes. Si les rôles console
+ou communication diffèrent, le menu le signale. Réactiver le profil règle les
+trois rôles de sortie et de microphone.
+
+GERER LES PROFILS
+Clic sur l'icône > Gérer les profils. Ajouter, modifier ou supprimer un profil,
+choisir les appareils Windows détectés, une forme et une couleur d'icône et
+éventuellement un raccourci global personnalisé. Les raccourcis sont désactivés
+par défaut. Si un raccourci est déjà utilisé par une autre application, une
+notification le signale. Cliquer sur Enregistrer pour appliquer les modifications.
+
+Les paramètres sont conservés dans profiles.json à côté de l'exécutable.
+Pour restaurer les trois profils initiaux, quitter SwitchSound puis renommer ou
+sauvegarder profiles.json ; le prochain démarrage recréera les valeurs initiales.
+Les sélecteurs des profils d'origine sont des expressions sur les noms. Les
+profils créés dans l'interface mémorisent l'ID exact et le nom de l'appareil ;
+aucun appareil n'est sélectionné arbitrairement si les noms sont ambigus.
+
+DEMARRAGE AUTOMATIQUE
+Clic sur l'icône > Démarrer avec Windows. Cette option crée ou supprime une entrée
+HKCU Run pour votre compte uniquement, sans droits administrateur. Désactivez-la
+avant de déplacer ou supprimer le dossier. Pour arrêter le programme : Quitter.
+
+INFORMATIONS TECHNIQUES
+Application C# WinForms native Windows, sans dépendance de Rainmeter ni de
+PowerShell et sans connexion réseau. Aucun téléchargement par le lanceur.
+Core Audio : enumeration IMMDeviceEnumerator, sélection IPolicyConfig.
+Le changement des périphériques par défaut s'effectue par une API COM Windows
+non documentée, utilisée couramment pour ce type d'utilitaire : une évolution
+de Windows peut modifier sa compatibilité. La sélection des appareils internes
+de NVIDIA Broadcast reste dans NVIDIA Broadcast. Les logiciels auxquels vous
+avez imposé un appareil spécifique peuvent ignorer les périphériques par défaut.
+
+Le code source est dans Source. Recompiler.cmd reconstruit l'exécutable (quitter
+d'abord l'instance ouverte). Le compilateur n'étant pas disponible dans
+l'environnement de création, la compilation et les tests Windows restent
+à faire sur votre PC. Si la compilation échoue, transmettre le message affiché.
+L'exécutable produit localement n'est pas signé numériquement.
+
+MISE A JOUR DEPUIS 1.0
+Quittez l'application via son menu. Extrayez cette archive dans le dossier
+existant en remplaçant les fichiers source et les scripts, sans supprimer
+profiles.json ni changer son emplacement. Lancez Recompiler.cmd pour construire
+la nouvelle version. Lancer_SwitchSound.cmd seul relancerait l'ancien EXE.
+Correction : identifiant IMMDeviceCollection vérifié contre le module
+AudioDeviceCmdlets fourni ; diagnostic détaillé déplacé dans une boîte de
+dialogue afin de conserver un menu compact.
+
+JOURNAL DE DIAGNOSTIC (1.0.2)
+SwitchSound.log est créé dans le dossier de l'exécutable. Ouvrir depuis le
+menu de l'icône : Ouvrir le journal (log). Il contient la version, les heures,
+les appareils détectés, les rôles Windows, les changements de profil et les
+exceptions .NET/COM détaillées avec HRESULT et pile d'appels. Une même erreur
+de lecture consécutive n'est inscrite qu'une fois ; la reprise est journalisée.
+Un fichier SwitchSound.log.1 conserve la rotation précédente (seuil 1 Mio).
+Compilation.log contient le résultat de la dernière compilation.
+Les journaux sont uniquement locaux. Ils ne sont jamais envoyés sur Internet.
+Ils peuvent contenir les noms des périphériques et des chemins locaux.
+Si un problème survient, partager le journal après avoir vérifié son contenu.
+
+
+NOUVEAUTES 1.1.0
+- Menu et éditeur de profils avec thème sombre, icônes et état actif.
+- 12 formes : audio, haut-parleurs, casque, diffusion, microphone, écran, jeu,
+  musique, téléphone, Bluetooth, surround et studio.
+- Couleur indépendante pour chaque profil : palette, couleur libre ou valeur
+  par défaut. Aperçu immédiat dans l'éditeur et icône dynamique dans le menu et
+  la zone de notification une fois les paramètres enregistrés.
+- Raccourcis personnalisés : saisir Ctrl+Alt+H, Ctrl+Maj+F9, Win+Alt+M, etc.,
+  ou cliquer sur Capturer et presser les touches. Au moins un modificateur
+  (Ctrl, Alt, Maj, Win) et une touche prise en charge : lettres, chiffres,
+  fonctions F1-F24, pavé numérique, navigation ou certaines touches OEM.
+  Certaines combinaisons réservées ne seront pas enregistrées par Windows.
+  Les conflits entre profils sont vérifiés ; les conflits système sont signalés
+  après enregistrement et inscrits dans le journal.
+- À propos : version exacte du programme et accès au journal.
+- Les anciens profils et raccourcis restent compatibles ; le champ IconColor
+  est facultatif. Ne supprimez pas profiles.json lors de la mise à jour.
+
+MISE A JOUR
+Quitter SwitchSound, remplacer les fichiers dans le même dossier puis exécuter
+Recompiler.cmd. Le moteur Core Audio testé en 1.0.2 n'a pas été modifié.
+La nouvelle interface et les raccourcis doivent être testés sous Windows.
+
+NOUVEAUTES 1.1.1
+- Notification indépendante de la barre des tâches lors de l'activation d'un
+  profil par menu ou raccourci clavier. Carte en bas à droite de l'écran actif,
+  icône et couleur du profil, nom de la sortie et du micro effectivement actifs,
+  barre de durée, disparition automatique après 3 secondes.
+- Avertissement visuel pendant 5 secondes si une activation échoue ou n'est pas
+  confirmée. Le journal conserve les détails. Les activations confirmées ne
+  produisent plus de notification Windows redondante.
+- La fenêtre est conçue pour ne pas prendre le focus ni apparaître dans la
+  barre des tâches ou Alt+Tab. Les applications en plein écran exclusif peuvent
+  masquer des fenêtres superposées ; les jeux sans bordure sont à privilégier.
+- Si plusieurs profils sont activés rapidement, la même notification est
+  réutilisée et sa durée remise à zéro, au lieu d'empiler des fenêtres.
+- Le menu Notifications visuelles active/désactive la carte. Si elles sont
+  désactivées, les réussites sont silencieuses et les erreurs utilisent les
+  notifications Windows historiques.
+- Les boutons Capturer et Effacer sont clairement libellés, sur une ligne
+  séparée sous le champ raccourci, avec un dessin de texte explicite.
+- Moteur Core Audio, journal et profils existants inchangés. Le champ facultatif
+  VisualNotifications est compatible avec les anciens fichiers profiles.json.
+
+Mise à jour : quitter SwitchSound, remplacer les fichiers dans le même dossier,
+puis lancer Recompiler.cmd. Ne pas supprimer profiles.json. L'affichage réel
+de la nouvelle fenêtre et les boutons restent à vérifier sur Windows.
